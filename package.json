@@ -1,0 +1,32 @@
+{
+  "name": "playwright_tutorial",
+  "version": "1.0.0",
+  "description": "Personal Playwright + JavaScript learning lab — concepts from zero to industry framework",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:chunk1": "playwright test tests/01-setup tests/02-browsers-context-page tests/03-locators tests/04-actions tests/05-assertions",
+    "test:chunk2": "playwright test tests/06-waits-navigation tests/07-frames-iframes tests/08-windows-tabs tests/09-dialogs tests/10-keyboard-mouse tests/11-files tests/12-screenshots-videos tests/13-network tests/14-api-testing tests/15-auth-storage tests/16-fixtures tests/17-hooks tests/18-test-organization tests/22-mobile-emulation",
+    "test:chunk3": "playwright test tests/framework-pom tests/19-data-driven-excel tests/20-industry-scenarios",
+    "test:advanced": "playwright test tests/21-advanced-appendix",
+    "report": "playwright show-report",
+    "codegen": "playwright codegen https://demo.playwright.dev/todomvc",
+    "textbook": "node scripts/generate-textbook.js"
+  },
+  "keywords": [
+    "playwright",
+    "javascript",
+    "test-automation",
+    "tutorial"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "docx": "^9.16.2"
+  }
+}

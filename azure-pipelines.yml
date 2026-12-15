@@ -1,0 +1,40 @@
+# CONCEPT: Azure DevOps pipeline for Playwright
+# ---------------------------------------------
+# WHY?
+# - Same idea as GitHub Actions, but for teams on Azure DevOps.
+# - Install → browsers → test → publish report/artifacts.
+#
+# HOW to use:
+# - Create a Pipeline in Azure DevOps pointing to this YAML file.
+# - Ensure the agent can reach your app URL / demo sites.
+
+trigger:
+  - main
+  - master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '20.x'
+    displayName: 'Install Node.js'
+
+  - script: npm ci
+    displayName: 'Install npm dependencies'
+
+  - script: npx playwright install --with-deps chromium
+    displayName: 'Install Playwright browsers'
+
+  - script: npx playwright test
+    displayName: 'Run Playwright tests'
+    env:
+      CI: true
+
+  - task: PublishPipelineArtifact@1
+    condition: always()
+    inputs:
+      targetPath: 'playwright-report'
+      artifact: 'playwright-report'
+    displayName: 'Publish Playwright HTML report'

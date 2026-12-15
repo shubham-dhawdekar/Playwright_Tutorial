@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Playwright + JavaScript — Complete Visual Textbook</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #fff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --blue: #1d4ed8;
+    --line: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.7;
+    background:
+      radial-gradient(1000px 500px at 0% 0%, #dbeafe, transparent 55%),
+      radial-gradient(800px 400px at 100% 10%, #fce7f3, transparent 50%),
+      var(--bg);
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 40px 18px 100px; }
+  .hero {
+    background: linear-gradient(135deg, #0f172a, #1e3a8a 50%, #1d4ed8);
+    color: #fff;
+    border-radius: 24px;
+    padding: 42px 34px;
+    box-shadow: 0 24px 60px rgba(15,23,42,.28);
+  }
+  .hero h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .hero p { margin: 0; max-width: 46rem; opacity: .95; }
+  .badge {
+    display: inline-block;
+    margin-top: 16px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.25);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: .85rem;
+  }
+  .toc, section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 26px 24px;
+    margin: 22px 0;
+    box-shadow: 0 10px 28px rgba(15,23,42,.05);
+  }
+  .toc a { color: var(--blue); text-decoration: none; }
+  .toc li { margin: 5px 0; }
+  h2 { margin: 0 0 12px; font-size: 1.55rem; }
+  h3 { margin: 22px 0 8px; color: #1e293b; }
+  .muted { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .card b { display: block; margin-bottom: 4px; }
+  .callout, .warn, .ok, .idea {
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 14px 0;
+  }
+  .callout { background: #e8f1ff; border-left: 5px solid var(--blue); }
+  .warn { background: #fef3c7; border-left: 5px solid #d97706; }
+  .ok { background: #dcfce7; border-left: 5px solid #16a34a; }
+  .idea { background: #f3e8ff; border-left: 5px solid #7c3aed; }
+  pre, .flow {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    overflow: auto;
+    font-size: .9rem;
+    font-family: Consolas, ui-monospace, monospace;
+  }
+  .flow { color: #93c5fd; white-space: pre; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .92rem; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; text-align: left; }
+  th { background: #0f172a; color: #fff; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code { background: #e2e8f0; padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 12px 12px 12px 54px;
+    margin: 10px 0;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 12px; top: 12px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: .85rem;
+  }
+  footer { text-align: center; color: var(--muted); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>Playwright + JavaScript</h1>
+  <p>Complete Visual Textbook for absolute beginners to industry engineers. Pair every chapter with commented files in <b>tests/</b>.</p>
+  <div class="badge">Word: Playwright_Complete_Textbook.docx · MCP: PLAYWRIGHT_MCP_GUIDE.md</div>
+</header>
+<nav class="toc">
+  <b>Contents</b>
+  <ol>
+    <li><a href="#study">How to study</a></li>
+    <li><a href="#ch1">What is Playwright?</a></li>
+    <li><a href="#ch2">Setup</a></li>
+    <li><a href="#ch3">Test anatomy</a></li>
+    <li><a href="#ch4">Browser / Context / Page</a></li>
+    <li><a href="#ch5">Locators</a></li>
+    <li><a href="#ch6">Actions &amp; assertions</a></li>
+    <li><a href="#ch8">Waits, frames, tabs, dialogs, files</a></li>
+    <li><a href="#ch10">Network, API, auth</a></li>
+    <li><a href="#ch12">POM &amp; industry scenarios</a></li>
+    <li><a href="#ch13">CI/CD</a></li>
+    <li><a href="#ch14">Playwright MCP</a></li>
+    <li><a href="#ch15">14-day plan</a></li>
+  </ol>
+</nav>
+<section id="study">
+  <h2>How to study</h2>
+  <div class="grid">
+    <div class="card"><b>1. Read visuals</b>Understand WHY</div>
+    <div class="card"><b>2. Open .spec.js</b>Comment above each line</div>
+    <div class="card"><b>3. Run headed</b><code>npx playwright test … --headed</code></div>
+    <div class="card"><b>4. Break expect</b>Read the error</div>
+  </div>
+  <div class="ok"><b>Golden rule:</b> If you can teach a concept in 2 minutes, you own it.</div>
+</section>
+<section id="ch1">
+  <h2>1) What is Playwright?</h2>
+  <p>Playwright is a browser robot. You write JavaScript steps; it opens Chromium/Firefox/WebKit, acts like a user, and reports PASS/FAIL.</p>
+  <div class="flow">YOU → tests/*.spec.js → config → Browser → Context → Page → actions + expect → report/trace</div>
+  <table>
+    <tr><th>Old pain</th><th>Playwright fix</th></tr>
+    <tr><td>Manual sleeps</td><td>Auto-wait + retrying expect</td></tr>
+    <tr><td>Brittle CSS</td><td>Role / placeholder / test id</td></tr>
+    <tr><td>Hard CI debug</td><td>Trace viewer</td></tr>
+  </table>
+</section>
+<section id="ch2">
+  <h2>2) Setup minute steps</h2>
+  <ol class="steps">
+    <li>Install Node LTS</li>
+    <li><code>node -v</code> / <code>npm -v</code></li>
+    <li><code>cd Desktop\Playwright_Tutorial</code></li>
+    <li><code>npm install</code></li>
+    <li><code>npx playwright install</code></li>
+    <li><code>npx playwright test tests/01-setup --headed</code></li>
+  </ol>
+  <div class="callout"><b>npx</b> runs a tool from node_modules. <code>npx playwright test</code> = run Playwright CLI.</div>
+</section>
+<section id="ch3">
+  <h2>3) Test anatomy</h2>
+<pre>const { test, expect } = require('@playwright/test');
+test('opens TodoMVC', async ({ page }) => {
+  await page.goto('/todomvc');
+  await expect(page.getByPlaceholder('What needs to be done?')).toBeVisible();
+});</pre>
+  <table>
+    <tr><th>Piece</th><th>Meaning</th></tr>
+    <tr><td>require(...)</td><td>Load library from node_modules</td></tr>
+    <tr><td>{ page }</td><td>Fresh tab fixture</td></tr>
+    <tr><td>await</td><td>Wait for browser work</td></tr>
+    <tr><td>expect(...)</td><td>Retrying assertion</td></tr>
+  </table>
+</section>
+<section id="ch4">
+  <h2>4) Browser / Context / Page</h2>
+  <div class="grid">
+    <div class="card"><b>Browser</b>Whole program</div>
+    <div class="card"><b>Context</b>Clean user profile</div>
+    <div class="card"><b>Page</b>One tab</div>
+  </div>
+  <div class="warn"><b>Never</b> share one global page across parallel tests.</div>
+</section>
+<section id="ch5">
+  <h2>5) Locators</h2>
+  <table>
+    <tr><th>#</th><th>API</th><th>Why</th></tr>
+    <tr><td>1</td><td>getByRole</td><td>Stable + accessible</td></tr>
+    <tr><td>2</td><td>getByLabel/Placeholder/Text</td><td>User-facing</td></tr>
+    <tr><td>3</td><td>getByTestId</td><td>Dev contract</td></tr>
+    <tr><td>4</td><td>CSS/XPath</td><td>Escape hatch</td></tr>
+  </table>
+  <div class="callout"><b>TodoMVC lesson:</b> use <code>getByTestId('todo-item')</code> — footer also has listitems.</div>
+</section>
+<section id="ch6">
+  <h2>6) Actions &amp; assertions</h2>
+  <p><b>Actions:</b> fill, press, click, check, hover, dblclick (auto-wait).</p>
+  <p><b>Assertions:</b> toBeVisible, toHaveText, toHaveCount, toBeChecked, toHaveURL (retry).</p>
+  <div class="warn"><b>Avoid</b> waitForTimeout as a habit.</div>
+</section>
+<section id="ch8">
+  <h2>7) Waits, frames, tabs, dialogs, files</h2>
+  <p><b>Wait hierarchy:</b> auto-wait → expect → waitForURL/response/event → timeout last.</p>
+  <pre>const frame = page.frameLocator('#mce_0_ifr');
+const popupPromise = context.waitForEvent('page'); // BEFORE click
+await page.locator('#file-upload').setInputFiles(path);</pre>
+  <div class="warn"><b>Tabs:</b> wait for page event before the click that opens it.</div>
+</section>
+<section id="ch10">
+  <h2>8) Network, API, auth</h2>
+  <p><code>page.route</code> + fulfill/abort for mocks. <code>request</code> fixture for API. <code>storageState</code> to reuse login.</p>
+  <div class="flow">Login once → storageState JSON → newContext({ storageState }) → faster suite</div>
+</section>
+<section id="ch12">
+  <h2>9) POM &amp; industry scenarios</h2>
+  <div class="flow">tests (thin) → framework/pages → components → data CSV → config/env</div>
+  <table>
+    <tr><th>Scenario</th><th>Skill</th></tr>
+    <tr><td>Iframe-heavy</td><td>frameLocator</td></tr>
+    <tr><td>Angular-like</td><td>expect after SPA filter</td></tr>
+    <tr><td>Salesforce-like</td><td>multi-step wizard</td></tr>
+    <tr><td>Excel/CSV</td><td>one test per row</td></tr>
+  </table>
+</section>
+<section id="ch13">
+  <h2>10) CI/CD</h2>
+  <ol class="steps">
+    <li>Checkout</li>
+    <li>Node setup</li>
+    <li>npm ci</li>
+    <li>playwright install</li>
+    <li>playwright test (CI=true)</li>
+    <li>Upload HTML report artifact</li>
+  </ol>
+  <p>Files: <code>.github/workflows/playwright.yml</code> and <code>azure-pipelines.yml</code></p>
+</section>
+<section id="ch14">
+  <h2>11) Playwright MCP</h2>
+  <p>Full guide: <b>PLAYWRIGHT_MCP_GUIDE.md</b> (setup + 3 industry usages).</p>
+  <div class="grid">
+    <div class="card"><b>1 Test authoring</b>testing/devtools/network caps</div>
+    <div class="card"><b>2 Auth explore</b>persistent profile</div>
+    <div class="card"><b>3 CI-like</b>isolated + storage-state</div>
+  </div>
+  <div class="idea"><b>Default config:</b> <code>.cursor/mcp.json</code> — reload MCP in Cursor, then try TodoMVC snapshot prompt.</div>
+</section>
+<section id="ch15">
+  <h2>12) 14-day plan</h2>
+  <table>
+    <tr><th>Day</th><th>Focus</th></tr>
+    <tr><td>1–2</td><td>Setup + chunk1</td></tr>
+    <tr><td>3–4</td><td>Locators/actions/assertions</td></tr>
+    <tr><td>5–6</td><td>Frames/tabs/dialogs/files</td></tr>
+    <tr><td>7–8</td><td>Network/API/auth</td></tr>
+    <tr><td>9–11</td><td>POM + industry scenarios</td></tr>
+    <tr><td>12–13</td><td>CI + MCP</td></tr>
+    <tr><td>14</td><td>Build one flow alone</td></tr>
+  </table>
+</section>
+<footer><p>Line-commented truth lives in tests/**/*.spec.js · Regenerate Word: npm run textbook</p></footer>
+</div>
+</body>
+</html>

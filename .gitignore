@@ -1,0 +1,28 @@
+# Dependencies - never commit these (huge + machine-specific)
+node_modules/
+
+# Playwright output folders
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Auth state files often contain cookies/tokens - keep local
+**/auth/*.json
+!**/auth/.gitkeep
+tests/15-auth-storage/todomvc-state.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+
+# Word/Office lock files
+~$*
+**/~$*
+
+*.bak
+docs/Playwright_Complete_Textbook_DEEP.docx

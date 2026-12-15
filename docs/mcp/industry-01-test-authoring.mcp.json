@@ -1,0 +1,13 @@
+{
+  "_comment": "INDUSTRY USAGE #1 — AI-assisted test authoring (headed browser, testing+devtools caps). Copy into .cursor/mcp.json when using this mode.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--browser=chrome",
+        "--caps=testing,devtools,network"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# CONCEPT: GitHub Actions CI for Playwright
+# ----------------------------------------
+# WHY?
+# - Every push/PR runs tests automatically on a clean machine.
+# - Catches "works on my laptop only" bugs early.
+#
+# WHAT this pipeline does (step by step):
+# 1) Checkout code
+# 2) Setup Node.js
+# 3) npm ci (clean install from lockfile)
+# 4) Install Playwright browsers
+# 5) Run tests
+# 6) Upload HTML report as an artifact even if tests fail
+
+name: Playwright Tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npx playwright test
+        env:
+          CI: true
+
+      - name: Upload Playwright HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

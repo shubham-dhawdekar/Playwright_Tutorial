@@ -1,0 +1,15 @@
+{
+  "_comment": "INDUSTRY USAGE #3 — Isolated session + preloaded storageState (like CI auth reuse). Replace path with your real storage state file after a one-time login save.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--storage-state=tests/15-auth-storage/todomvc-state.json",
+        "--caps=testing,storage,network",
+        "--headless"
+      ]
+    }
+  }
+}

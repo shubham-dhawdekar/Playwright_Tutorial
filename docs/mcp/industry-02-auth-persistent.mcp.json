@@ -1,0 +1,14 @@
+{
+  "_comment": "INDUSTRY USAGE #2 — Explore authenticated QA apps with persistent profile (keeps login between chats). Do NOT use on production with real customer data.",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--browser=chrome",
+        "--caps=testing,storage,network",
+        "--save-session"
+      ]
+    }
+  }
+}
